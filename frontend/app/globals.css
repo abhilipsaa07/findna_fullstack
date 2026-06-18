@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --teal: #4EF2C2;
+  --teal-dim: #2dd4aa;
+  --navy: #071424;
+  --card-border: rgba(78, 242, 194, 0.12);
+}
+
+/* ── Reset ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background-color: #071424;
+  color: #e2e8f0;
+  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Typography scale ────────────────────────────────────── */
+h1 { font-size: clamp(2.4rem, 5vw, 3.75rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.04em; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.5rem);  font-weight: 800; line-height: 1.1;  letter-spacing: -0.03em; }
+h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+h4 { font-size: 1rem;    font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+p  { line-height: 1.75; color: #94a3b8; }
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #071424; }
+::-webkit-scrollbar-thumb { background: rgba(78,242,194,0.25); border-radius: 3px; }
+
+/* ── Glow utilities ──────────────────────────────────────── */
+.glow-teal    { box-shadow: 0 0 24px rgba(78,242,194,0.3), 0 0 60px rgba(78,242,194,0.08); }
+.glow-teal-sm { box-shadow: 0 0 12px rgba(78,242,194,0.22); }
+.text-glow    { text-shadow: 0 0 28px rgba(78,242,194,0.55); }
+
+/* ── Glass card ──────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255,255,255,0.035);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(78,242,194,0.1);
+  border-radius: 18px;
+}
+.glass-card-hover { transition: all 0.3s ease; }
+.glass-card-hover:hover {
+  background: rgba(78,242,194,0.055);
+  border-color: rgba(78,242,194,0.28);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(78,242,194,0.1);
+}
+
+/* ── Gradient text ───────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #4EF2C2, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Backgrounds ─────────────────────────────────────────── */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse at 12% 55%, rgba(78,242,194,0.07) 0%, transparent 52%),
+    radial-gradient(ellipse at 88% 18%, rgba(0,212,255,0.05) 0%, transparent 48%),
+    #071424;
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(78,242,194,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78,242,194,0.022) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ── Label / overline ────────────────────────────────────── */
+.label-overline {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4EF2C2;
+}
+
+/* ── Inputs ──────────────────────────────────────────────── */
+.fintech-input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(78,242,194,0.18);
+  border-radius: 10px;
+  color: #e2e8f0;
+  padding: 12px 15px;
+  width: 100%;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  outline: none;
+  appearance: none;
+}
+.fintech-input:focus {
+  border-color: rgba(78,242,194,0.55);
+  background: rgba(78,242,194,0.04);
+  box-shadow: 0 0 0 3px rgba(78,242,194,0.07);
+}
+.fintech-input::placeholder { color: rgba(226,232,240,0.25); }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #4EF2C2, #2dd4aa);
+  color: #071424;
+  font-weight: 800;
+  font-family: inherit;
+  border-radius: 10px;
+  padding: 13px 26px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.18s, box-shadow 0.18s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(78,242,194,0.35);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-secondary {
+  background: transparent;
+  color: #4EF2C2;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: 1px solid rgba(78,242,194,0.28);
+  transition: background 0.18s, border-color 0.18s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.btn-secondary:hover {
+  background: rgba(78,242,194,0.07);
+  border-color: rgba(78,242,194,0.55);
+}
+
+/* ── Progress bar ────────────────────────────────────────── */
+.progress-bar {
+  height: 5px;
+  background: rgba(78,242,194,0.09);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4EF2C2, #00d4ff);
+  border-radius: 3px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.float-animation { animation: float 4s ease-in-out infinite; }
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+.pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 22px; height: 22px;
+  border: 2px solid rgba(78,242,194,0.15);
+  border-top-color: #4EF2C2;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+/* ── SVG score ring rotation ─────────────────────────────── */
+.score-ring {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
