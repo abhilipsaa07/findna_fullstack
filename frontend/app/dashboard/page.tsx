@@ -97,7 +97,7 @@ export default function DashboardPage() {
           <button
             className="btn-primary"
             style={{ padding: "8px 16px", fontSize: "0.8rem" }}
-            onClick={() => alert("PDF export — connect backend in production.")}
+            onClick={() => window.print()}
           >
             Export PDF ↗
           </button>
